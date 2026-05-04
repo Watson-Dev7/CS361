@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watson Ngoma | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav>
+            <h1 class="logo">Watson</h1>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Hello, I'm</h2>
+            <h1>Watson Ngoma</h1>
+            <p>Aspiring Software Developer</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="fade-in">
+        <article>
+            <h2>About Me</h2>
+            <p>
+                I'm a passionate Computer Science student in my third year, dedicated to building innovative software solutions and exploring cutting-edge technologies. I enjoy tackling complex problems and turning ideas into functional applications that make a positive impact.
+            </p>
+            <p>
+                My journey in computer science has been driven by curiosity and a desire to understand how technology shapes our world. I'm constantly learning new programming languages and frameworks to expand my skillset and stay current with industry trends.
+            </p>
+            
+            <figure>
+                <img src="images/image.jpeg" alt="Photo of Watson Ngoma" width="200" height="200">
+                <figcaption>Watson Ngoma— Year 3 CS Student</figcaption>
+            </figure>
+            
+            <h3>Hobbies & Interests</h3>
+            <ul>
+                <li>Software Development</li>
+                <li>Practicing Programming </li>
+                <li>Dance and Arts</li>
+                <li>Basketball</li>
+                <li>Fitness Workout</li>
+            </ul>
+            
+            <h3>Top Academic Courses</h3>
+            <ol>
+                <li>Data Structures and Algorithms</li>
+                <li>Database Management Systems</li>
+                <li>Software Engineering</li>
+            </ol>
+        </article>
+        
+        <aside>
+            <h3>Contact & Links</h3>
+            <p>
+                <a href="https://github.com/Watson-Dev7" target="_blank">GitHub</a> | 
+                <a href="https://www.linkedin.com/in/watson-ngoma-8936902a4" target="_blank">LinkedIn</a> | 
+                <a href="mailto:watsonngoma21@gmail.com">CBU Email</a>
+            </p>
+            
+            <dl>
+                <dt>Department</dt>
+                <dd>Computer Science</dd>
+                
+                <dt>Year</dt>
+                <dd>3</dd>
+                
+                <dt>Programme</dt>
+                <dd>CS</dd>
+            </dl>
+        </aside>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="fade-in">
+        <h2>Skills</h2>
+        <div class="skills-container">
+            <div class="card">HTML</div>
+            <div class="card">CSS</div>
+            <div class="card">Java</div>
+            <div class="card">JavaScript</div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="fade-in">
+        <h2>Projects</h2>
+        <div class="projects-container">
+            <div class="project-card">
+                <h3>Currency Converter</h3>
+                <p>A simple currency converter web application.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>Mini-OS</h3>
+                <p>A simple operating system simulator built from scratch using C.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="fade-in">
+        <h2>Contact</h2>
+        <p>Email: watsonngoma@gmail.com</p>
+    </section>
+
+    <footer>
+        <p>© 2026 Watson Ngoma</p>
+    </footer>
+
+    <script>
+        // Reliable navigation from any position
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all navigation links
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const header = document.querySelector('header');
+            
+            // Add click event listeners to all navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target section ID
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        // Force immediate scroll to top first (resets any current scroll)
+                        window.scrollTo(0, 0);
+                        
+                        // Small delay to ensure reset, then scroll to target
+                        setTimeout(() => {
+                            // Calculate the target position with header offset
+                            const headerHeight = header.offsetHeight;
+                            const targetPosition = targetSection.offsetTop - headerHeight;
+                            
+                            // Smooth scroll to the target position
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                            
+                            // Update active state
+                            navLinks.forEach(l => l.classList.remove('active'));
+                            this.classList.add('active');
+                        }, 50);
+                    }
+                    
+                    return false;
+                });
+            });
+            
+            // Update active navigation based on scroll position
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
